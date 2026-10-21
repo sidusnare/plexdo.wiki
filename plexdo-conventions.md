@@ -257,7 +257,9 @@ Windows
 > The configuration: the server URL in **\[plex\] url**, where the token
 > store lives in **\[plex\] token_path**, and optionally **cache_dir**,
 > **username**, and **password**. A section named for a numeric user ID
-> holds that user's own **username** and **password**. Environment
+> holds that user's own **username** and **password**, or, for a
+> PIN-protected member of the Plex Home, its **pin**, which
+> [**plexdo-player-remote-play**(1)](plexdo-player-remote-play) uses to switch into it. Environment
 > variables are expanded in every **\[plex\]** value. A warning is
 > printed when the file is readable by group or other. **plexdo**
 > write-config-example writes a commented template.
@@ -265,7 +267,8 @@ Windows
 *\$XDG_RUNTIME_DIR/.plex.token*, or *%TEMP%\plexdo.token* on Windows
 
 > The default token store: a JSON object mapping each username to its
-> token, written by **plexdo login** with mode 0600.
+> token, written by **plexdo login** with mode 0600, and emptied by
+> **plexdo logout**.
 
 *~/.cache/plexdo/*, or *%LOCALAPPDATA%\PlexDo\Cache\\* on Windows
 
@@ -302,8 +305,9 @@ Windows
 [**plexdo-append-playlist**(1)](plexdo-append-playlist), [**plexdo-clean-playlist**(1)](plexdo-clean-playlist),
 [**plexdo-show-metadata**(1)](plexdo-show-metadata), [**plexdo-read**(1)](plexdo-read), [**plexdo-rescan**(1)](plexdo-rescan),
 [**plexdo-status**(1)](plexdo-status), [**plexdo-wait**(1)](plexdo-wait),
-[**plexdo-build-interleaved**(1)](plexdo-build-interleaved), [**plexdo-build-chronological**(1)](plexdo-build-chronological),
-[**plexdo-build-randomize**(1)](plexdo-build-randomize), [**plexdo-build-concatenated**(1)](plexdo-build-concatenated),
-[**plexdo-copy-playlist-all-users**(1)](plexdo-copy-playlist-all-users),
+[**plexdo-player-remote-play**(1)](plexdo-player-remote-play), [**plexdo-build-interleaved**(1)](plexdo-build-interleaved),
+[**plexdo-build-chronological**(1)](plexdo-build-chronological), [**plexdo-build-randomize**(1)](plexdo-build-randomize),
+[**plexdo-build-concatenated**(1)](plexdo-build-concatenated), [**plexdo-copy-playlist-all-users**(1)](plexdo-copy-playlist-all-users),
 [**plexdo-copy-playlist-to-user**(1)](plexdo-copy-playlist-to-user), [**plexdo-copy-watched**(1)](plexdo-copy-watched),
-[**plexdo-login**(1)](plexdo-login), and [**plexdo-write-config-example**(1)](plexdo-write-config-example).
+[**plexdo-login**(1)](plexdo-login), [**plexdo-logout**(1)](plexdo-logout), and
+[**plexdo-write-config-example**(1)](plexdo-write-config-example).

@@ -167,5 +167,5 @@ The configuration and the token store are described under **FILES** in
 
 # SEE ALSO
 
-[**plexdo-write-config-example**(1)](plexdo-write-config-example), [**plexdo-conventions**(7)](plexdo-conventions),
-**plexdo**(1)
+[**plexdo-logout**(1)](plexdo-logout), [**plexdo-write-config-example**(1)](plexdo-write-config-example),
+[**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
