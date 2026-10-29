@@ -251,6 +251,13 @@ as NAT between the networks or a name that resolves differently on each.
 > answered at, the account chosen and why, and the address the player is
 > told to fetch from.
 
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run
+> profiled: each phase's time, every HTTP request and its wait, CPU and
+> memory use, and function run times. See **DEBUG LOG** in
+> [**plexdo-conventions**(7)](plexdo-conventions).
+
 **--dry-run**
 
 > Find the item and the player, choose the account and the address,

@@ -106,6 +106,13 @@ others. Every user gets the same order, since the shuffle happens once.
 > **--verbose** reports how many items were shuffled, the creation or
 > replacement, and under **-a** how many users were served.
 
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run
+> profiled: each phase's time, every HTTP request and its wait, CPU and
+> memory use, and function run times. See **DEBUG LOG** in
+> [**plexdo-conventions**(7)](plexdo-conventions).
+
 **--dry-run**
 
 > Shuffle and preview, check *DEST* as usual, and stop without creating

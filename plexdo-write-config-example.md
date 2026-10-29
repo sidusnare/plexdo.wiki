@@ -85,6 +85,12 @@ described under **FILES** in [**plexdo-conventions**(7)](plexdo-conventions).
 
 > No effect: there is nothing more to report.
 
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run's
+> time, CPU and memory use, and function run times. There are no HTTP
+> requests to record. See **DEBUG LOG** in [**plexdo-conventions**(7)](plexdo-conventions).
+
 **--dry-run**
 
 > Write nothing, and say on standard error where the template would be

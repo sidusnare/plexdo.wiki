@@ -8,9 +8,9 @@ one
 
 # SYNOPSIS
 
-**plexdo build-concatenated** *USER* *NAME* *PLAYLIST*...
-\[**--unique**\] \[**-o**\] \[**--m3u** *PATH* \[**-p** *PREFIX*\]\]
-\[**-u** *TARGET* \| **-a**\] \[*GLOBAL OPTIONS*\]
+**plexdo build-concatenated** *USER* *NAME* *PLAYLIST*... \[**-U**\]
+\[**-o**\] \[**--m3u** *PATH* \[**-p** *PREFIX*\]\] \[**-u** *TARGET* \|
+**-a**\] \[*GLOBAL OPTIONS*\]
 
 # DESCRIPTION
 
@@ -23,11 +23,11 @@ both joined and replaced: naming one of the sources as *NAME* with
 **-o** appends the others to it.
 
 By default the result keeps any item that appears more than once, as a
-plain concatenation should and as Plex permits; **--unique** keeps only
-each item's first appearance. An empty playlist among the sources is
-reported with a warning, since a mistyped name that matched the wrong
-playlist looks exactly like one that happens to be empty, and
-contributes nothing.
+plain concatenation should and as Plex permits; **-U** keeps only each
+item's first appearance. An empty playlist among the sources is reported
+with a warning, since a mistyped name that matched the wrong playlist
+looks exactly like one that happens to be empty, and contributes
+nothing.
 
 The whole list is built before anything is created, then shown as a
 numbered preview, and the playlist is created in a single request.
@@ -57,7 +57,7 @@ below.
 
 # OPTIONS
 
-**--unique**
+**-U**, **--unique**
 
 > Skip an item an earlier playlist already contributed, so an item
 > appearing in two playlists is listed once, where it first appeared.
@@ -123,6 +123,13 @@ line per user as each completes: **created**, **replaced**, **skipped**
 > **--verbose** reports each playlist's size as it is read, how many
 > repeats **--unique** skipped, the size of the result, its creation or
 > replacement, and under **-a** how many users were served.
+
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run
+> profiled: each phase's time, every HTTP request and its wait, CPU and
+> memory use, and function run times. See **DEBUG LOG** in
+> [**plexdo-conventions**(7)](plexdo-conventions).
 
 **--dry-run**
 
@@ -207,5 +214,6 @@ Read the playlists from Alice's account and create the result on Bob's:
 
 # SEE ALSO
 
-[**plexdo-append-playlist**(1)](plexdo-append-playlist), [**plexdo-build-randomize**(1)](plexdo-build-randomize),
-[**plexdo-list-playlists**(1)](plexdo-list-playlists), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
+[**plexdo-append-playlist**(1)](plexdo-append-playlist), [**plexdo-build-merge**(1)](plexdo-build-merge),
+[**plexdo-build-randomize**(1)](plexdo-build-randomize), [**plexdo-list-playlists**(1)](plexdo-list-playlists),
+[**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

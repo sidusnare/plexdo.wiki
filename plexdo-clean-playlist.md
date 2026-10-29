@@ -71,6 +71,13 @@ entries that could be removed.
 > **--verbose** reports how many items were removed and how many remain,
 > and when nothing was watched.
 
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run
+> profiled: each phase's time, every HTTP request and its wait, CPU and
+> memory use, and function run times. See **DEBUG LOG** in
+> [**plexdo-conventions**(7)](plexdo-conventions).
+
 **--dry-run**
 
 > List the items that would be removed, warn if the playlist would be

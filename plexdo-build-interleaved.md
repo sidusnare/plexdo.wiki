@@ -113,6 +113,13 @@ the shows' library for the playlist to be created for them.
 > its creation or replacement, and under **-a** how many users were
 > served.
 
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run
+> profiled: each phase's time, every HTTP request and its wait, CPU and
+> memory use, and function run times. See **DEBUG LOG** in
+> [**plexdo-conventions**(7)](plexdo-conventions).
+
 **--dry-run**
 
 > Build and preview the list, check the title as usual, and stop without
@@ -185,5 +192,5 @@ results as JSON:
 # SEE ALSO
 
 [**plexdo-build-chronological**(1)](plexdo-build-chronological), [**plexdo-build-randomize**(1)](plexdo-build-randomize),
-[**plexdo-build-concatenated**(1)](plexdo-build-concatenated), [**plexdo-list-show**(1)](plexdo-list-show),
-[**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
+[**plexdo-build-concatenated**(1)](plexdo-build-concatenated), [**plexdo-build-merge**(1)](plexdo-build-merge),
+[**plexdo-list-show**(1)](plexdo-list-show), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

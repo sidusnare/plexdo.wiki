@@ -87,6 +87,13 @@ library, or in the one library **-l** names.
 > **--verbose** reports each library checked and how many seasons have
 > gaps.
 
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run
+> profiled: each phase's time, every HTTP request and its wait, CPU and
+> memory use, and function run times. See **DEBUG LOG** in
+> [**plexdo-conventions**(7)](plexdo-conventions).
+
 **--dry-run**
 
 > No effect: nothing on the server changes.

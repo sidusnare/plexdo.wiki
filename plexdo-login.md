@@ -98,6 +98,13 @@ warning, and the first run moves it to the keyring by itself.
 > **--verbose** reports the sign-in being made; **--debug** adds whether
 > a saved password was used, and where secrets are kept.
 
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run
+> profiled: each phase's time, every HTTP request and its wait, CPU and
+> memory use, and function run times. See **DEBUG LOG** in
+> [**plexdo-conventions**(7)](plexdo-conventions).
+
 **--dry-run**
 
 > Sign in to plex.tv for real, to prove the credentials work, but save

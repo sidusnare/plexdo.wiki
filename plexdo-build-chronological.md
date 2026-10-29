@@ -126,6 +126,13 @@ playlist to be created for them.
 > its creation or replacement, and under **-a** how many users were
 > served. **--debug** adds each ratingKey as it is processed.
 
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run
+> profiled: each phase's time, every HTTP request and its wait, CPU and
+> memory use, and function run times. See **DEBUG LOG** in
+> [**plexdo-conventions**(7)](plexdo-conventions).
+
 **--dry-run**
 
 > Build, date, and preview the list, check the title as usual, and stop

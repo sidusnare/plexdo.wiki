@@ -64,6 +64,15 @@ None beyond the global options.
 > is streamed from. That URL carries the access token: do not share
 > verbose output.
 
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run
+> profiled: each phase's time, every HTTP request and its wait, CPU and
+> memory use, and function run times. The stream's request is logged as
+> it starts, with the size the server gives, so its wait covers the
+> response headers and not the stream. See **DEBUG LOG** in
+> [**plexdo-conventions**(7)](plexdo-conventions).
+
 **--dry-run**
 
 > Resolve the item and print its title, server-side path, and streaming

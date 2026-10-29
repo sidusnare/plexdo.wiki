@@ -75,6 +75,13 @@ reported on one line afterwards.
 > **--verbose** reports the title the copy is made under, whether it
 > replaces anything, and why a skipped copy was skipped.
 
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run
+> profiled: each phase's time, every HTTP request and its wait, CPU and
+> memory use, and function run times. See **DEBUG LOG** in
+> [**plexdo-conventions**(7)](plexdo-conventions).
+
 **--dry-run**
 
 > Decide the title, list the items, and stop without creating or

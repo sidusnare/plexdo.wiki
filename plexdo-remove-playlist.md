@@ -54,6 +54,13 @@ None beyond the global options.
 > **--verbose** reports the playlist being removed, and under
 > **--dry-run** that the deletion was skipped.
 
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run
+> profiled: each phase's time, every HTTP request and its wait, CPU and
+> memory use, and function run times. See **DEBUG LOG** in
+> [**plexdo-conventions**(7)](plexdo-conventions).
+
 **--dry-run**
 
 > Find the playlist, fail as usual if it cannot be found, and stop

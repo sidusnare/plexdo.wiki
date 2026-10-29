@@ -104,6 +104,13 @@ match the winner's.
 > **--verbose** reports how many items were read for each user, and how
 > many changes were made; **--debug** adds each change **-1** prevented.
 
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run
+> profiled: each phase's time, every HTTP request and its wait, CPU and
+> memory use, and function run times. See **DEBUG LOG** in
+> [**plexdo-conventions**(7)](plexdo-conventions).
+
 **--dry-run**
 
 > List the planned changes and stop without making any. A full-library

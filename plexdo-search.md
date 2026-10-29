@@ -63,6 +63,13 @@ skipped, and the others are still searched.
 > **--verbose** reports the search being made and when nothing was
 > found; **--debug** adds how the user's server connection was made.
 
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run
+> profiled: each phase's time, every HTTP request and its wait, CPU and
+> memory use, and function run times. See **DEBUG LOG** in
+> [**plexdo-conventions**(7)](plexdo-conventions).
+
 **--dry-run**
 
 > No effect: nothing on the server changes.

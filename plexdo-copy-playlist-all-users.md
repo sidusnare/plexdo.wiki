@@ -84,6 +84,13 @@ To give a playlist to the admin account, or to one user, see
 > replaces anything; **--debug** adds the full error behind each
 > **failed**.
 
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run
+> profiled: each phase's time, every HTTP request and its wait, CPU and
+> memory use, and function run times. See **DEBUG LOG** in
+> [**plexdo-conventions**(7)](plexdo-conventions).
+
 **--dry-run**
 
 > Decide each user's title and outcome, print the lines, and stop

@@ -60,6 +60,12 @@ any PIN saved for the member, as **--remove** does.
 
 > **--debug** reports where secrets are kept.
 
+**--debug-log** *PATH*
+
+> Appends what **--debug** reports to *PATH* instead, with the run's
+> time, CPU and memory use, and function run times. There are no HTTP
+> requests to record. See **DEBUG LOG** in [**plexdo-conventions**(7)](plexdo-conventions).
+
 **--dry-run**
 
 > Prompt as the real run would, check the PIN, then save or remove
