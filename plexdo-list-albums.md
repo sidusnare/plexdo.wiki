@@ -237,6 +237,6 @@ The albums of a photo library, nested ones included:
 
 # SEE ALSO
 
-[**plexdo-list-libraries**(1)](plexdo-list-libraries), [**plexdo-list-titles**(1)](plexdo-list-titles),
-[**plexdo-copy-watched**(1)](plexdo-copy-watched), [**plexdo-show-metadata**(1)](plexdo-show-metadata),
-[**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
+[**plexdo-list-album**(1)](plexdo-list-album), [**plexdo-list-libraries**(1)](plexdo-list-libraries),
+[**plexdo-list-titles**(1)](plexdo-list-titles), [**plexdo-copy-watched**(1)](plexdo-copy-watched),
+[**plexdo-show-metadata**(1)](plexdo-show-metadata), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
