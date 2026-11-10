@@ -1,13 +1,13 @@
-<!-- Generated from man/plexdo-list-libraries.1.scd by tools/wiki-pages.sh. Edits made on the wiki
+<!-- Generated from man/plexdo-libraries-list.1.scd by tools/wiki-pages.sh. Edits made on the wiki
      are overwritten: change the source in the repository. -->
 
 # NAME
 
-plexdo-list-libraries - list the libraries on the Plex server
+plexdo-libraries-list - list the libraries on the Plex server
 
 # SYNOPSIS
 
-**plexdo list-libraries** \[*GLOBAL OPTIONS*\]
+**plexdo libraries-list** \[*GLOBAL OPTIONS*\]
 
 # DESCRIPTION
 
@@ -89,7 +89,7 @@ the server cannot be reached. See [**plexdo-conventions**(7)](plexdo-conventions
 
 List the libraries as a table:
 
-    $ plexdo list-libraries
+    $ plexdo libraries-list
     +----+--------+----------+
     | id | type   | title    |
     +----+--------+----------+
@@ -105,14 +105,14 @@ gets.
 
 Print only the IDs of the show libraries, for a script:
 
-    plexdo list-libraries --json | jq '.[] | select(.type == "show") | .id'
+    plexdo libraries-list --json | jq '.[] | select(.type == "show") | .id'
 
 Save the list as CSV:
 
-    plexdo list-libraries -f csv > libraries.csv
+    plexdo libraries-list -f csv > libraries.csv
 
 # SEE ALSO
 
-[**plexdo-list-titles**(1)](plexdo-list-titles), [**plexdo-list-albums**(1)](plexdo-list-albums),
-[**plexdo-export-titles**(1)](plexdo-export-titles), [**plexdo-rescan**(1)](plexdo-rescan),
+[**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-albums-list**(1)](plexdo-albums-list),
+[**plexdo-titles-export**(1)](plexdo-titles-export), [**plexdo-rescan**(1)](plexdo-rescan),
 [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

@@ -17,8 +17,8 @@ status, and the files **plexdo** reads and writes.
 # GLOBAL OPTIONS
 
 Every command accepts these, and they may be given either before or
-after the command name: **plexdo --json list-users** and **plexdo
-list-users --json** are the same command. Each command page says what
+after the command name: **plexdo --json users-list** and **plexdo
+users-list --json** are the same command. Each command page says what
 each option means for that command in particular.
 
 **-f**, **--format** *FORMAT*
@@ -81,7 +81,7 @@ each option means for that command in particular.
 ## Users
 
 An argument shown as *USER* takes either a numeric user ID or a user's
-title, as [**plexdo-list-users**(1)](plexdo-list-users) lists them. **0** is the admin
+title, as [**plexdo-users-list**(1)](plexdo-users-list) lists them. **0** is the admin
 account itself, whose own title works too. The rules, in order:
 
 > ·
@@ -110,7 +110,7 @@ account itself, whose own title works too. The rules, in order:
 > ·
 >
 > Anything else matching nothing is an error pointing at **plexdo
-> list-users**.
+> users-list**.
 
 Plex scopes every token to what its user can see, and being the server
 admin does not override that. A user with no libraries shared to them
@@ -126,14 +126,14 @@ again by itself once that token stops working. See **FILES**.
 ## Libraries
 
 An argument shown as *LIBRARY* takes a numeric library ID or a library
-title, as [**plexdo-list-libraries**(1)](plexdo-list-libraries) lists them, under exactly the
+title, as [**plexdo-libraries-list**(1)](plexdo-libraries-list) lists them, under exactly the
 rules for users above; the error for an unknown title points at **plexdo
-list-libraries**.
+libraries-list**.
 
 ## Playlists
 
 An argument shown as *PLAYLIST* that names an existing playlist takes
-its title or its ratingKey, as [**plexdo-list-playlists**(1)](plexdo-list-playlists) lists them.
+its title or its ratingKey, as [**plexdo-playlists-list**(1)](plexdo-playlists-list) lists them.
 A value made only of digits is always taken as a ratingKey, so a
 playlist whose title is a number can only be named by its ratingKey. A
 title must match exactly. A ratingKey belonging to something other than
@@ -143,7 +143,7 @@ a playlist is an error.
 
 An argument shown as *ratingKey* is the numeric key Plex gives every
 show, season, episode, film, track, and photo.
-[**plexdo-list-titles**(1)](plexdo-list-titles), [**plexdo-list-show**(1)](plexdo-list-show),
+[**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-show-list**(1)](plexdo-show-list),
 [**plexdo-search**(1)](plexdo-search), and [**plexdo-show-metadata**(1)](plexdo-show-metadata) all report them.
 Items are named by ratingKey only; titles are not accepted, since many
 items share one.
@@ -326,7 +326,10 @@ show the profiler's own overhead too.
 > An error, reported on standard error: missing configuration or token,
 > a user, library, item, or playlist not found, an ambiguous title, a
 > refused name collision, an unsupported combination of options, or a
-> request the server refused.
+> request that failed: a server that could not be reached or did not
+> answer in time, a token it no longer accepts, or a request it refused.
+> Each is one or two lines saying what went wrong and what to do;
+> **--debug** adds the traceback.
 
 **2**
 
@@ -371,19 +374,43 @@ The system keyring
 
 > By default *~/.local/state/plexdo/secrets.json*, and
 > *%LOCALAPPDATA%\PlexDo\secrets.json* on Windows. The same three
-> entries, in one JSON object, where there is no keyring, or **plex:
-> secret_store** is **file**. Created readable by its owner alone,
-> warned about if that changes, and deleted with its last secret. It is
-> not encrypted. With **secret_store** left at **auto**, using it prints
-> a warning; **plex: secrets_file** moves it.
+> entries, in one JSON object, where there is no keyring. Created
+> readable by its owner alone, warned about if that changes, and deleted
+> with its last secret. It is not encrypted. With **secret_store** left
+> at **auto**, using it prints a warning; **plex:** secrets_file moves
+> it. With **plex: secret_store** set to **file** it is used always, and
+> holds **passwords** and **pins** alone: the tokens go in the session
+> file below. [**plexdo-write-secrets-example**(1)](plexdo-write-secrets-example) writes an example of
+> it in that form.
+
+*\$XDG_RUNTIME_DIR/plexdo/session.json*
+
+> The session file, used only when **plex: secret_store** is **file**:
+> the **tokens** entry, kept apart from the passwords. Without
+> **XDG_RUNTIME_DIR**, as on macOS or under a bare cron environment, it
+> is *plexdo-UID/session.json* under the temporary directory, which
+> **TMPDIR**, **TEMP**, and **TMP** name, and *PlexDo\session.json*
+> there on Windows. Its directory must be a real directory of your own,
+> and is closed to everyone else; one that is not is refused, and a
+> session file found in one is ignored. It is cleared at a reboot or
+> whenever the directory is, after which **plexdo login** is needed
+> again. Tokens found in the secrets file, where they were kept before,
+> are moved here once.
 
 *\$XDG_CACHE_HOME/plexdo/*
 
 > By default *~/.cache/plexdo/*, and *%LOCALAPPDATA%\PlexDo\Cache\\* on
 > Windows. The shell completion cache, written as a side effect of
 > listing: *libraries.json*, *users.json*, *titles.LIBRARY.json*, and
-> *playlists.USER.json*, keyed by numeric ID. **plex: cache_dir** moves
-> it.
+> *playlists.USER.json*, keyed by numeric ID. The last two are also
+> written as *titles-by-word.WORD.json* and
+> *playlists-by-word.WORD.json*, once for each spelling the library or
+> user goes by: its ID, its title, and whatever was typed. A completion
+> script holding a title finds its cache that way, without resolving the
+> title as plexdo would. In those names a character a file name cannot
+> hold, one of **/ \\ : \* ? " \< \> \|**, is written **\_**. **plex:
+> cache_dir** moves the cache, and the completion scripts read that
+> option from *config.yaml* themselves.
 
 *~/.local/etc/plexdo.ini*, *plexdo.ini.migrated*
 
@@ -403,6 +430,16 @@ The system keyring
 > Specification has it; otherwise *~/.config*, *~/.local/state*, and
 > *~/.cache*.
 
+**XDG_RUNTIME_DIR**
+
+> Where the session file lives when **plex: secret_store** is **file**,
+> when set to an absolute path.
+
+**TMPDIR**, **TEMP**, **TMP**
+
+> The temporary directory, where the session file lives when there is no
+> **XDG_RUNTIME_DIR**, and always on Windows.
+
 **LOCALAPPDATA**, **APPDATA**
 
 > On Windows, where the configuration, secrets file, and cache live;
@@ -410,20 +447,25 @@ The system keyring
 
 # SEE ALSO
 
-**plexdo**(1), and a page per command: [**plexdo-list-libraries**(1)](plexdo-list-libraries),
-[**plexdo-list-titles**(1)](plexdo-list-titles), [**plexdo-list-albums**(1)](plexdo-list-albums),
-[**plexdo-list-album**(1)](plexdo-list-album), [**plexdo-list-show**(1)](plexdo-list-show),
-[**plexdo-export-titles**(1)](plexdo-export-titles), [**plexdo-find-missing**(1)](plexdo-find-missing),
-[**plexdo-search**(1)](plexdo-search), [**plexdo-list-users**(1)](plexdo-list-users),
-[**plexdo-list-playlists**(1)](plexdo-list-playlists), [**plexdo-list-playlist**(1)](plexdo-list-playlist),
-[**plexdo-export-playlist**(1)](plexdo-export-playlist), [**plexdo-remove-playlist**(1)](plexdo-remove-playlist),
-[**plexdo-append-playlist**(1)](plexdo-append-playlist), [**plexdo-clean-playlist**(1)](plexdo-clean-playlist),
-[**plexdo-show-metadata**(1)](plexdo-show-metadata), [**plexdo-read**(1)](plexdo-read), [**plexdo-rescan**(1)](plexdo-rescan),
-[**plexdo-status**(1)](plexdo-status), [**plexdo-wait**(1)](plexdo-wait),
-[**plexdo-player-remote-play**(1)](plexdo-player-remote-play), [**plexdo-build-interleaved**(1)](plexdo-build-interleaved),
-[**plexdo-build-chronological**(1)](plexdo-build-chronological), [**plexdo-build-randomize**(1)](plexdo-build-randomize),
-[**plexdo-build-concatenated**(1)](plexdo-build-concatenated), [**plexdo-build-merge**(1)](plexdo-build-merge),
-[**plexdo-copy-playlist-all-users**(1)](plexdo-copy-playlist-all-users),
-[**plexdo-copy-playlist-to-user**(1)](plexdo-copy-playlist-to-user), [**plexdo-copy-watched**(1)](plexdo-copy-watched),
-[**plexdo-login**(1)](plexdo-login), [**plexdo-logout**(1)](plexdo-logout), [**plexdo-set-pin**(1)](plexdo-set-pin), and
-[**plexdo-write-config-example**(1)](plexdo-write-config-example).
+**plexdo**(1), and a page per command.
+
+Libraries and titles: [**plexdo-album-list**(1)](plexdo-album-list),
+[**plexdo-albums-list**(1)](plexdo-albums-list), [**plexdo-libraries-list**(1)](plexdo-libraries-list),
+[**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-missing-find**(1)](plexdo-missing-find),
+[**plexdo-search**(1)](plexdo-search), [**plexdo-show-list**(1)](plexdo-show-list),
+[**plexdo-show-metadata**(1)](plexdo-show-metadata), [**plexdo-titles-export**(1)](plexdo-titles-export).
+
+Playlists: [**plexdo-merge-build**(1)](plexdo-merge-build), [**plexdo-playlist-build**(1)](plexdo-playlist-build),
+[**plexdo-playlist-clean**(1)](plexdo-playlist-clean), [**plexdo-playlist-copy**(1)](plexdo-playlist-copy),
+[**plexdo-playlist-export**(1)](plexdo-playlist-export), [**plexdo-playlist-list**(1)](plexdo-playlist-list),
+[**plexdo-playlist-remove**(1)](plexdo-playlist-remove), [**plexdo-playlists-list**(1)](plexdo-playlists-list).
+
+Playback and watched state: [**plexdo-player-remote-play**(1)](plexdo-player-remote-play),
+[**plexdo-read**(1)](plexdo-read), [**plexdo-show-watched-cp**(1)](plexdo-show-watched-cp), [**plexdo-wait**(1)](plexdo-wait).
+
+Server: [**plexdo-rescan**(1)](plexdo-rescan), [**plexdo-status**(1)](plexdo-status),
+[**plexdo-users-list**(1)](plexdo-users-list).
+
+Account and configuration: [**plexdo-login**(1)](plexdo-login), [**plexdo-logout**(1)](plexdo-logout),
+[**plexdo-set-pin**(1)](plexdo-set-pin), [**plexdo-write-config-example**(1)](plexdo-write-config-example),
+[**plexdo-write-secrets-example**(1)](plexdo-write-secrets-example).

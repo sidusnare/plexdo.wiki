@@ -1,13 +1,13 @@
-<!-- Generated from man/plexdo-remove-playlist.1.scd by tools/wiki-pages.sh. Edits made on the wiki
+<!-- Generated from man/plexdo-playlist-remove.1.scd by tools/wiki-pages.sh. Edits made on the wiki
      are overwritten: change the source in the repository. -->
 
 # NAME
 
-plexdo-remove-playlist - delete a playlist from a user's account
+plexdo-playlist-remove - delete a playlist from a user's account
 
 # SYNOPSIS
 
-**plexdo remove-playlist** *USER* *PLAYLIST* \[*GLOBAL OPTIONS*\]
+**plexdo playlist-remove** *USER* *PLAYLIST* \[*GLOBAL OPTIONS*\]
 
 # DESCRIPTION
 
@@ -51,8 +51,7 @@ None beyond the global options.
 
 **-v**, **--verbose**; **--debug**
 
-> **--verbose** reports the playlist being removed, and under
-> **--dry-run** that the deletion was skipped.
+> **--verbose** reports the playlist being removed.
 
 **--debug-log** *PATH*
 
@@ -63,9 +62,9 @@ None beyond the global options.
 
 **--dry-run**
 
-> Find the playlist, fail as usual if it cannot be found, and stop
-> without deleting it. Nothing is printed on standard output; add
-> **--verbose** to see what would have been removed.
+> Find the playlist, fail as usual if it cannot be found, and say on
+> standard error which one would be deleted, by title and ratingKey,
+> without deleting it.
 
 **-V**, **--version**; **-h**, **--help**
 
@@ -77,7 +76,7 @@ None: the command takes no options of its own.
 
 # OUTPUT
 
-One line naming the playlist as it was given:
+One line naming the playlist by its title, however it was given:
 
     Deleted playlist: 'Movie Night'
 
@@ -92,16 +91,15 @@ or when *USER* has nothing shared and cannot be acted on. See
 
 Check what would be removed, then remove it:
 
-    plexdo remove-playlist 0 "Old Mix" --dry-run --verbose
-    plexdo remove-playlist 0 "Old Mix"
+    plexdo playlist-remove 0 "Old Mix" --dry-run --verbose
+    plexdo playlist-remove 0 "Old Mix"
 
 Remove one of another user's playlists by ratingKey, which is
 unambiguous even if they have two playlists of the same title:
 
-    plexdo remove-playlist Alice 9104
+    plexdo playlist-remove Alice 9104
 
 # SEE ALSO
 
-[**plexdo-list-playlists**(1)](plexdo-list-playlists), [**plexdo-clean-playlist**(1)](plexdo-clean-playlist),
-[**plexdo-copy-playlist-all-users**(1)](plexdo-copy-playlist-all-users), [**plexdo-conventions**(7)](plexdo-conventions),
-**plexdo**(1)
+[**plexdo-playlists-list**(1)](plexdo-playlists-list), [**plexdo-playlist-clean**(1)](plexdo-playlist-clean),
+[**plexdo-playlist-copy**(1)](plexdo-playlist-copy), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

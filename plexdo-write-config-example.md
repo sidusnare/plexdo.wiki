@@ -138,7 +138,7 @@ Set up **plexdo** for the first time:
     plexdo write-config-example
     ${EDITOR:-vi} ~/.config/plexdo/config.yaml
     plexdo login
-    plexdo list-libraries
+    plexdo libraries-list
 
 Read the template without writing it:
 
@@ -155,4 +155,5 @@ Start again from the template, keeping the old configuration aside:
 
 # SEE ALSO
 
-[**plexdo-login**(1)](plexdo-login), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
+[**plexdo-write-secrets-example**(1)](plexdo-write-secrets-example), [**plexdo-login**(1)](plexdo-login),
+[**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

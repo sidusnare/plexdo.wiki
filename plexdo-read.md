@@ -7,7 +7,7 @@ plexdo-read - stream a media file to standard output
 
 # SYNOPSIS
 
-**plexdo read** *LIBRARY* *ratingKey* \[*GLOBAL OPTIONS*\]
+**plexdo read** *ratingKey* \[*GLOBAL OPTIONS*\]
 
 # DESCRIPTION
 
@@ -26,16 +26,10 @@ warning. [**plexdo-show-metadata**(1)](plexdo-show-metadata) lists them all.
 
 # ARGUMENTS
 
-*LIBRARY*
-
-> The library the item belongs to, by numeric ID or title. It must be
-> the item's own library: a mismatch is an error, which guards against
-> streaming the wrong thing from a mistyped ratingKey.
-
 *ratingKey*
 
-> The item to stream, as [**plexdo-list-titles**(1)](plexdo-list-titles),
-> [**plexdo-list-show**(1)](plexdo-list-show), or [**plexdo-search**(1)](plexdo-search) report it. It must be
+> The item to stream, as [**plexdo-library-list**(1)](plexdo-library-list),
+> [**plexdo-show-list**(1)](plexdo-show-list), or [**plexdo-search**(1)](plexdo-search) report it. It must be
 > something with a file: an episode, film, track, or photo, not a show
 > or season.
 
@@ -95,19 +89,18 @@ The media file, byte for byte, on standard output.
 # EXIT STATUS
 
 **0** on success, including when the player closes the pipe early. **1**
-when the library or item is not found, when the item belongs to another
-library, when it has no file, or when the server refuses the download.
-See [**plexdo-conventions**(7)](plexdo-conventions).
+when the item is not found, when it has no file, or when the server
+refuses the download. See [**plexdo-conventions**(7)](plexdo-conventions).
 
 # EXAMPLES
 
 Play an episode in **mpv**(1), which reads standard input given **-**:
 
-    plexdo read "TV Shows" 4180 | mpv -
+    plexdo read 4180 | mpv -
 
 Save a film to a local file:
 
-    plexdo read Movies 881 > heat.mkv
+    plexdo read 881 > heat.mkv
 
 On Linux with a display attached but no desktop environment, **mpv**(1)
 can draw straight to the console through the kernel's modesetting
@@ -115,17 +108,17 @@ driver, so playback needs neither X nor Wayland. Run it from a virtual
 terminal rather than a terminal emulator, as a user who can reach the
 DRM device, usually by being in the **video** group:
 
-    plexdo read 2 4180 | mpv --vo=drm -
+    plexdo read 4180 | mpv --vo=drm -
 
 Listen to a track in a player that reads standard input:
 
-    plexdo read Music 5520 | ffplay -nodisp -autoexit -
+    plexdo read 5520 | ffplay -nodisp -autoexit -
 
 Check what would be streamed, without streaming it:
 
-    plexdo read Movies 881 --dry-run
+    plexdo read 881 --dry-run
 
 # SEE ALSO
 
-[**plexdo-show-metadata**(1)](plexdo-show-metadata), [**plexdo-list-show**(1)](plexdo-list-show), **mpv**(1),
+[**plexdo-show-metadata**(1)](plexdo-show-metadata), [**plexdo-show-list**(1)](plexdo-show-list), **mpv**(1),
 [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

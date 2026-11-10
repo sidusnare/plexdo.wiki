@@ -1,13 +1,13 @@
-<!-- Generated from man/plexdo-clean-playlist.1.scd by tools/wiki-pages.sh. Edits made on the wiki
+<!-- Generated from man/plexdo-playlist-clean.1.scd by tools/wiki-pages.sh. Edits made on the wiki
      are overwritten: change the source in the repository. -->
 
 # NAME
 
-plexdo-clean-playlist - remove the watched items from a playlist
+plexdo-playlist-clean - remove the watched items from a playlist
 
 # SYNOPSIS
 
-**plexdo clean-playlist** *USER* *PLAYLIST* \[**--include-partial**\]
+**plexdo playlist-clean** *USER* *PLAYLIST* \[**--include-partial**\]
 \[*GLOBAL OPTIONS*\]
 
 # DESCRIPTION
@@ -17,9 +17,10 @@ leaving the rest in their existing order. Watched state belongs to each
 user, so *USER* decides both whose playlist is cleaned and whose viewing
 history counts.
 
-An item counts as watched when Plex marks it fully played. An item that
-is only part played, with a resume point, is kept: it is the one being
-watched right now. **--include-partial** removes those too.
+An item counts as watched when Plex marks it fully played. An item with
+a resume point is kept: it is the one being watched right now, and that
+holds for one played before and part way through again.
+**--include-partial** removes those too.
 
 The items to be removed are listed first, each numbered by its place in
 the playlist as it stands, so the numbers line up with what Plex shows
@@ -123,27 +124,27 @@ has nothing shared and cannot be acted on. See
 
 See what would go, then clean the playlist:
 
-    $ plexdo clean-playlist 0 "The Wire" --dry-run
+    $ plexdo playlist-clean 0 "The Wire" --dry-run
     +-------+-----------+-----------------------+--------+
     | index | ratingKey | title                 | state  |
     +-------+-----------+-----------------------+--------+
     | 1     | 4180      | The Wire - The Target | played |
     | 4     | 4183      | The Wire - Old Cases  | played |
     +-------+-----------+-----------------------+--------+
-    $ plexdo clean-playlist 0 "The Wire"
+    $ plexdo playlist-clean 0 "The Wire"
 
 Clean another user's playlist by their own viewing, removing what they
 are part way through as well:
 
-    plexdo clean-playlist Alice "Road Trip" --include-partial
+    plexdo playlist-clean Alice "Road Trip" --include-partial
 
 Clean every playlist a user has. A smart playlist among them is refused
 and the loop moves on:
 
-    plexdo list-playlists Alice --json | jq -r '.[].ratingKey' |
-        while read -r key; do plexdo clean-playlist Alice "$key"; done
+    plexdo playlists-list Alice --json | jq -r '.[].ratingKey' |
+        while read -r key; do plexdo playlist-clean Alice "$key"; done
 
 # SEE ALSO
 
-[**plexdo-list-playlist**(1)](plexdo-list-playlist), [**plexdo-append-playlist**(1)](plexdo-append-playlist),
-[**plexdo-copy-watched**(1)](plexdo-copy-watched), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
+[**plexdo-playlist-list**(1)](plexdo-playlist-list), [**plexdo-playlist-build**(1)](plexdo-playlist-build),
+[**plexdo-show-watched-cp**(1)](plexdo-show-watched-cp), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

@@ -1,15 +1,15 @@
-<!-- Generated from man/plexdo-copy-watched.1.scd by tools/wiki-pages.sh. Edits made on the wiki
+<!-- Generated from man/plexdo-show-watched-cp.1.scd by tools/wiki-pages.sh. Edits made on the wiki
      are overwritten: change the source in the repository. -->
 
 # NAME
 
-plexdo-copy-watched - synchronise watched state and resume points
-between users
+plexdo-show-watched-cp - sync watched state and resume points of two
+users
 
 # SYNOPSIS
 
-**plexdo copy-watched** *USER* *USER* \[**-1**\] \[**-l** *LIBRARY* \|
-**-t** *KEY*\] \[**--unwatch**\] \[*GLOBAL OPTIONS*\]
+**plexdo show-watched-cp** *USER* *USER* \[**-1**\] \[**-l** *LIBRARY*
+\| **-t** *KEY*\] \[**--unwatch**\] \[*GLOBAL OPTIONS*\]
 
 # DESCRIPTION
 
@@ -17,6 +17,11 @@ Compares what two users have watched, item by item, and brings them into
 line: what one has watched is marked watched for the other, and a resume
 point one has is given to the other. By default both users can be
 changed; **-1** only ever changes the second.
+
+Two things are copied for each item, as they stand: whether it has been
+played, and its resume point. An item played before and part way through
+again has both, and both are copied. How many times it has been played
+is not: the count is each user's own.
 
 Watched state belongs to individual films, episodes, and tracks, so
 those are what is compared, across every library both users can see that
@@ -32,7 +37,8 @@ For each item:
 > ·
 >
 > Neither user has watched or started it, or both are in the same state:
-> nothing changes. Two resume points within 10 seconds of each other
+> nothing changes. The same state means the same played flag and the
+> same resume point; two resume points within 10 seconds of each other
 > count as the same, since Plex moves a resume point continuously during
 > playback.
 
@@ -48,9 +54,11 @@ For each item:
 > wins. With **--unwatch** the earlier one does. A viewing with no
 > recorded date never wins.
 
-Applying a state means marking the item watched, setting its resume
-point, or marking it unwatched, whichever makes the losing user's state
-match the winner's.
+Applying a state means marking the item watched or unwatched where the
+two differ on that, then setting or clearing its resume point, so that
+the losing user's state matches the winner's in both. Under
+**--unwatch**, an item one user is only part way through loses its
+resume point too.
 
 # ARGUMENTS
 
@@ -73,8 +81,12 @@ match the winner's.
 
 **-t**, **--title** *KEY*
 
-> Compare only the one item with this ratingKey, normally a film,
-> episode, or track.
+> Compare only what this ratingKey names. A film, episode, track, or
+> clip is compared by itself. A show or season stands for every episode
+> in it, and an artist or album for every track, each compared on its
+> own, so two users at different points in a show are brought into line
+> episode by episode. Anything else, such as a photo or a playlist, has
+> no watched state and is an error.
 
 **--unwatch**
 
@@ -153,7 +165,11 @@ One record per planned change:
 
 **action**
 
-> **markPlayed**, **setProgress**, or **markUnplayed**.
+> What is done to the target, as steps joined by **+**: **markPlayed**
+> or **markUnplayed** when the played flag changes, then **setProgress**
+> when the winner has a resume point to copy, as in
+> **markPlayed+setProgress**; or **clearProgress** alone, when only a
+> resume point has to go.
 
 **target**
 
@@ -162,40 +178,41 @@ One record per planned change:
 # EXIT STATUS
 
 **0** on success, whether or not anything changed. **1** when a user,
-the library, or the item is not found, when both *USER* arguments name
-the same user, or when either user has nothing shared and cannot be
-acted on. See [**plexdo-conventions**(7)](plexdo-conventions).
+the library, or the item is not found, when **-t** names something with
+no watched state, when both *USER* arguments name the same user, or when
+either user has nothing shared and cannot be acted on. See
+[**plexdo-conventions**(7)](plexdo-conventions).
 
 # EXAMPLES
 
 Preview a full synchronisation between two users, then run it:
 
-    plexdo copy-watched Alice Bob --dry-run
-    plexdo copy-watched Alice Bob
+    plexdo show-watched-cp Alice Bob --dry-run
+    plexdo show-watched-cp Alice Bob
 
 Copy Alice's progress to Bob without ever changing Alice:
 
-    plexdo copy-watched Alice Bob -1
+    plexdo show-watched-cp Alice Bob -1
 
 Synchronise one library only:
 
-    plexdo copy-watched 7 9 -l "TV Shows"
+    plexdo show-watched-cp 7 9 -l "TV Shows"
 
 Synchronise a single film:
 
-    plexdo copy-watched 7 9 -t 881
+    plexdo show-watched-cp 7 9 -t 881
 
 Preview making Alice's TV watched state follow the Kids account's,
 unwatching for Alice whatever Kids has not watched, without changing
 Kids:
 
-    plexdo copy-watched Kids Alice -1 --unwatch -l "TV Shows" --dry-run
+    plexdo show-watched-cp Kids Alice -1 --unwatch -l "TV Shows" --dry-run
 
 Mirror the admin account's viewing to a managed account every night:
 
-    plexdo copy-watched 0 Kids -1 --throttle 0.1 > /dev/null
+    plexdo show-watched-cp 0 Kids -1 --throttle 0.1 > /dev/null
 
 # SEE ALSO
 
-[**plexdo-clean-playlist**(1)](plexdo-clean-playlist), [**plexdo-list-users**(1)](plexdo-list-users),
+[**plexdo-playlist-clean**(1)](plexdo-playlist-clean), [**plexdo-users-list**(1)](plexdo-users-list),
 [**plexdo-search**(1)](plexdo-search), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

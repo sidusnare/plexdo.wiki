@@ -1,14 +1,14 @@
-<!-- Generated from man/plexdo-export-titles.1.scd by tools/wiki-pages.sh. Edits made on the wiki
+<!-- Generated from man/plexdo-titles-export.1.scd by tools/wiki-pages.sh. Edits made on the wiki
      are overwritten: change the source in the repository. -->
 
 # NAME
 
-plexdo-export-titles - export a whole library to an M3U file or photo
+plexdo-titles-export - export a whole library to an M3U file or photo
 gallery
 
 # SYNOPSIS
 
-**plexdo export-titles** *LIBRARY* *PATH* \[**--sort**
+**plexdo titles-export** *LIBRARY* *PATH* \[**--sort**
 **alpha**\|**date**\|**random**\] \[**--album** *ALBUM*\] \[**-p**
 *PREFIX*\] \[*GLOBAL OPTIONS*\]
 
@@ -78,8 +78,10 @@ their paths.
 
 **--album** *ALBUM*
 
-> Photo libraries only: export only the album titled *ALBUM*, matched
-> ignoring case. The album's title is added to the gallery's heading.
+> Photo libraries only: export only the album titled *ALBUM*, wherever
+> it is nested, with the albums inside it, matched ignoring case. The
+> album's title is added to the gallery's heading. Without it, the
+> photos of every album are exported, nested albums included.
 
 **-p**, **--prefix** *PREFIX*
 
@@ -169,33 +171,33 @@ when it is a music library, when it holds nothing to export, or when
 
 Export every episode of every show, alphabetically by show:
 
-    plexdo export-titles "TV Shows" ~/tv.m3u
+    plexdo titles-export "TV Shows" ~/tv.m3u
 
 Export the films in release order:
 
-    plexdo export-titles Movies ~/movies.m3u --sort date
+    plexdo titles-export Movies ~/movies.m3u --sort date
 
 A shuffled film playlist for a player on a machine that mounts the
 library at */mnt/media/movies* rather than the server's
 */srv/media/movies*:
 
-    plexdo export-titles Movies shuffle.m3u --sort random -p /mnt/media/movies
+    plexdo titles-export Movies shuffle.m3u --sort random -p /mnt/media/movies
 
 The same for a Windows player reaching the library through a share; note
 the quoting, which keeps the backslashes intact:
 
-    plexdo export-titles Movies movies.m3u --prefix '\\NAS\movies'
+    plexdo titles-export Movies movies.m3u --prefix '\\NAS\movies'
 
 Turn one photo album into a gallery, oldest photo first:
 
-    plexdo export-titles Photos ~/summer.html --album "Summer 2024" --sort date
+    plexdo titles-export Photos ~/summer.html --album "Summer 2024" --sort date
 
 A gallery of the whole photo library, with the paths rewritten so a
 browser on another machine can open the files from its own mount:
 
-    plexdo export-titles Photos photos.html -p /mnt/photos
+    plexdo titles-export Photos photos.html -p /mnt/photos
 
 # SEE ALSO
 
-[**plexdo-list-titles**(1)](plexdo-list-titles), [**plexdo-list-show**(1)](plexdo-list-show),
-[**plexdo-export-playlist**(1)](plexdo-export-playlist), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
+[**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-show-list**(1)](plexdo-show-list),
+[**plexdo-playlist-export**(1)](plexdo-playlist-export), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

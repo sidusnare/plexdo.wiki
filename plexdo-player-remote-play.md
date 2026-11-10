@@ -104,7 +104,7 @@ address, the last two ignoring case. It names, in this order:
 
 > ·
 >
-> a member of **plexdo**'s Plex Home, as [**plexdo-list-users**(1)](plexdo-list-users) shows
+> a member of **plexdo**'s Plex Home, as [**plexdo-users-list**(1)](plexdo-users-list) shows
 > with the type **home** or **managed**. A managed user has no username
 > or email, so it is named by its id or the name it is shown by.
 > **plexdo** switches into the member through plex.tv, as the user
@@ -200,8 +200,8 @@ as NAT between the networks or a name that resolves differently on each.
 *ratingKey*
 
 > What to play: a film, episode, show, season, track, album, photo, or
-> playlist, as [**plexdo-list-titles**(1)](plexdo-list-titles), [**plexdo-search**(1)](plexdo-search), or
-> [**plexdo-list-playlists**(1)](plexdo-list-playlists) report it. A show, season, album, or
+> playlist, as [**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-search**(1)](plexdo-search), or
+> [**plexdo-playlists-list**(1)](plexdo-playlists-list) report it. A show, season, album, or
 > playlist plays from its start.
 
 # OPTIONS
@@ -216,7 +216,7 @@ as NAT between the networks or a name that resolves differently on each.
 **--player-user** *USER*
 
 > The account signed in to the player, to send the command as: a plex.tv
-> user id, as [**plexdo-list-users**(1)](plexdo-list-users) shows it, a username, or an email
+> user id, as [**plexdo-users-list**(1)](plexdo-users-list) shows it, a username, or an email
 > address, or a managed user's name. It must be **plexdo**'s own
 > account, a member of its Plex Home, or have a **users** entry in the
 > configuration. See **Which account sends it**.
@@ -392,7 +392,7 @@ Find a film by title and play it:
     plexdo player-remote-play livingroom-tv.lan "$key"
 
 Send as a managed user of the Plex Home, signed in on the TV, by the
-name [**plexdo-list-users**(1)](plexdo-list-users) shows:
+name [**plexdo-users-list**(1)](plexdo-users-list) shows:
 
     plexdo player-remote-play livingroom-tv.lan 881 --player-user Clare
 

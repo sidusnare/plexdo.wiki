@@ -1,13 +1,13 @@
-<!-- Generated from man/plexdo-build-merge.1.scd by tools/wiki-pages.sh. Edits made on the wiki
+<!-- Generated from man/plexdo-merge-build.1.scd by tools/wiki-pages.sh. Edits made on the wiki
      are overwritten: change the source in the repository. -->
 
 # NAME
 
-plexdo-build-merge - mix two playlists into a new one at a ratio
+plexdo-merge-build - mix two playlists into a new one at a ratio
 
 # SYNOPSIS
 
-**plexdo build-merge** *USER* *NAME* *FIRST* *SECOND* \[**--ratio**
+**plexdo merge-build** *USER* *NAME* *FIRST* *SECOND* \[**--ratio**
 *A*:*B*\] \[**-s**\] \[**-U**\] \[**-o**\] \[**--m3u** *PATH* \[**-p**
 *PREFIX*\]\] \[**-u** *TARGET* \| **-a**\] \[*GLOBAL OPTIONS*\]
 
@@ -28,7 +28,7 @@ the ratio, such as 20 and 10 items at 2:1, run out together, and **-s**
 changes nothing.
 
 Both playlists are read before anything is written, so either may also
-be *NAME*: with **-o**, **build-merge 0 Mix Mix Extras -o** mixes Extras
+be *NAME*: with **-o**, **merge-build 0 Mix Mix Extras -o** mixes Extras
 into Mix.
 
 By default an item in both playlists appears twice, as Plex permits;
@@ -229,26 +229,26 @@ numbers above 0, or **-u** and **-a** are both given. See
 
 Alternate two playlists, one item from each:
 
-    plexdo build-merge 0 "Date Night" "Her Picks" "His Picks"
+    plexdo merge-build 0 "Date Night" "Her Picks" "His Picks"
 
 Two cartoons for every film, checking the result first:
 
-    plexdo build-merge 0 "Saturday" Cartoons Films --ratio 2:1 --dry-run
+    plexdo merge-build 0 "Saturday" Cartoons Films --ratio 2:1 --dry-run
 
 Two shows for every film, ending with the last film, and without an
 episode the two playlists share appearing twice:
 
-    plexdo build-merge 0 "Weekend" Shows Films --ratio 2:1 -s -U
+    plexdo merge-build 0 "Weekend" Shows Films --ratio 2:1 -s -U
 
 Mix new finds into an existing playlist, one for every three, in place:
 
-    plexdo build-merge 0 Mix Mix "New Finds" --ratio 3:1 -o
+    plexdo merge-build 0 Mix Mix "New Finds" --ratio 3:1 -o
 
 Mix playlists by ratingKey, and give the result to every user:
 
-    plexdo build-merge 0 "Holiday Mix" 9001 9017 -a
+    plexdo merge-build 0 "Holiday Mix" 9001 9017 -a
 
 # SEE ALSO
 
-[**plexdo-build-concatenated**(1)](plexdo-build-concatenated), [**plexdo-build-interleaved**(1)](plexdo-build-interleaved),
-[**plexdo-list-playlists**(1)](plexdo-list-playlists), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
+[**plexdo-playlist-build**(1)](plexdo-playlist-build), [**plexdo-playlist-copy**(1)](plexdo-playlist-copy),
+[**plexdo-playlists-list**(1)](plexdo-playlists-list), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

@@ -1,14 +1,14 @@
-<!-- Generated from man/plexdo-list-playlist.1.scd by tools/wiki-pages.sh. Edits made on the wiki
+<!-- Generated from man/plexdo-playlist-list.1.scd by tools/wiki-pages.sh. Edits made on the wiki
      are overwritten: change the source in the repository. -->
 
 # NAME
 
-plexdo-list-playlist - list the items in one playlist, optionally
+plexdo-playlist-list - list the items in one playlist, optionally
 writing an M3U
 
 # SYNOPSIS
 
-**plexdo list-playlist** *USER* *PLAYLIST* \[**--m3u** *PATH* \[**-p**
+**plexdo playlist-list** *USER* *PLAYLIST* \[**--m3u** *PATH* \[**-p**
 *PREFIX*\]\] \[*GLOBAL OPTIONS*\]
 
 # DESCRIPTION
@@ -18,7 +18,7 @@ order.
 
 With **--m3u**, the same items are also written to an M3U playlist that
 holds the server's own file paths, for a player that can read those
-files directly. [**plexdo-export-playlist**(1)](plexdo-export-playlist) writes the M3U without the
+files directly. [**plexdo-playlist-export**(1)](plexdo-playlist-export) writes the M3U without the
 listing.
 
 # ARGUMENTS
@@ -30,7 +30,7 @@ listing.
 
 *PLAYLIST*
 
-> The playlist, by title or ratingKey, as [**plexdo-list-playlists**(1)](plexdo-list-playlists)
+> The playlist, by title or ratingKey, as [**plexdo-playlists-list**(1)](plexdo-playlists-list)
 > shows them. A value made only of digits is always taken as a
 > ratingKey.
 
@@ -124,24 +124,24 @@ or when *USER* has nothing shared and cannot be acted on. See
 
 List a playlist by title:
 
-    plexdo list-playlist 0 "Movie Night"
+    plexdo playlist-list 0 "Movie Night"
 
 The same playlist by its ratingKey:
 
-    plexdo list-playlist 0 9001
+    plexdo playlist-list 0 9001
 
 List another user's playlist and keep an M3U copy of it:
 
-    plexdo list-playlist Alice "Road Trip" --m3u ~/road-trip.m3u
+    plexdo playlist-list Alice "Road Trip" --m3u ~/road-trip.m3u
 
 Write the M3U of a film playlist for a machine that mounts the film
 library's folder at */mnt/movies*. The prefix replaces each item's
 library root, so a playlist mixing several libraries would put them all
 under the one prefix:
 
-    plexdo list-playlist 0 "Movie Night" --m3u night.m3u -p /mnt/movies
+    plexdo playlist-list 0 "Movie Night" --m3u night.m3u -p /mnt/movies
 
 # SEE ALSO
 
-[**plexdo-list-playlists**(1)](plexdo-list-playlists), [**plexdo-export-playlist**(1)](plexdo-export-playlist),
-[**plexdo-clean-playlist**(1)](plexdo-clean-playlist), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
+[**plexdo-playlists-list**(1)](plexdo-playlists-list), [**plexdo-playlist-export**(1)](plexdo-playlist-export),
+[**plexdo-playlist-clean**(1)](plexdo-playlist-clean), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

@@ -10,6 +10,8 @@ activity
 
 **plexdo rescan** *LIBRARY* \[**-n**\] \[*GLOBAL OPTIONS*\]
 
+**plexdo rescan** **-a** \[**-n**\] \[*GLOBAL OPTIONS*\]
+
 **plexdo rescan** **-s** \[*GLOBAL OPTIONS*\]
 
 # DESCRIPTION
@@ -19,6 +21,11 @@ added, changed, or removed, the same as **Scan Library Files** in Plex.
 Only files are scanned; existing items' metadata is not refreshed. The
 scan runs on the server after the command has returned.
 
+**-a** scans every library in place of one. Naming neither a library nor
+**-a** is an error that says to use **--all** to rescan them all, so a
+library left off the command line by mistake does not set the whole
+server scanning.
+
 With **-s**, nothing is scanned; instead the server's background
 activity is listed, scans among it, so a scan started earlier can be
 followed.
@@ -27,11 +34,17 @@ followed.
 
 *LIBRARY*
 
-> The library to scan, by numeric ID or title. Required unless **-s** is
-> given. With **-s** it is not used, though a title matching no library
-> is still an error, since titles are resolved before anything else.
+> The library to scan, by numeric ID or title. Required unless **-a** or
+> **-s** is given, and not allowed with **-a**. With **-s** it is not
+> used, though a title matching no library is still an error, since
+> titles are resolved before anything else.
 
 # OPTIONS
+
+**-a**, **--all**
+
+> Scan every library, in a single request to the server, which queues
+> the scans itself.
 
 **-s**, **--status**
 
@@ -42,7 +55,8 @@ followed.
 
 > Before starting the scan, cancel every scan pending or running on
 > every library, not only on *LIBRARY*, so this one starts at once
-> rather than waiting in the queue.
+> rather than waiting in the queue. With **-a**, the scans are started
+> afresh.
 
 # GLOBAL OPTIONS
 
@@ -74,8 +88,10 @@ followed.
 
 **--dry-run**
 
-> Resolve *LIBRARY* and stop: nothing is cancelled and no scan starts.
-> **-s** is unaffected, since listing changes nothing.
+> Resolve *LIBRARY* and say on standard error what would be scanned, and
+> whether pending scans would be cancelled first: nothing is cancelled
+> and no scan starts. **-s** is unaffected, since listing changes
+> nothing.
 
 **-V**, **--version**; **-h**, **--help**
 
@@ -91,7 +107,8 @@ followed.
 
 > ·
 >
-> Without **-s**, *LIBRARY* is required.
+> Without **-s**, exactly one of *LIBRARY* and **-a** is required:
+> neither is an error saying to use **--all**, and both is an error too.
 
 > ·
 >
@@ -107,6 +124,10 @@ followed.
 A scan prints one line on standard output:
 
     Rescan triggered for library: 'TV Shows'
+
+or, with **-a**:
+
+    Rescan triggered for all 4 libraries.
 
 **-s** lists one record per activity:
 
@@ -126,19 +147,25 @@ A scan prints one line on standard output:
 
 > The activity's identifier.
 
-With no activity, **-s** prints **No active scan jobs.** on standard
-error.
+With no activity, **-s** as a table prints **No active scan jobs.** on
+standard error, and in any other format an empty list, so that what
+reads it has a document to read.
 
 # EXIT STATUS
 
-**0** on success. **1** when *LIBRARY* is missing without **-s**, or not
-found, or ambiguous. See [**plexdo-conventions**(7)](plexdo-conventions).
+**0** on success. **1** when *LIBRARY* is not found, or ambiguous. **2**
+when neither *LIBRARY* nor **-a** is given without **-s**, or both are.
+See [**plexdo-conventions**(7)](plexdo-conventions).
 
 # EXAMPLES
 
 Scan a library after copying new files into it:
 
     plexdo rescan "TV Shows"
+
+Scan every library:
+
+    plexdo rescan --all
 
 Scan one library at once, cancelling the scans queued ahead of it:
 
@@ -154,5 +181,5 @@ Scan a library from a script once a download finishes, quietly:
 
 # SEE ALSO
 
-[**plexdo-status**(1)](plexdo-status), [**plexdo-find-missing**(1)](plexdo-find-missing),
-[**plexdo-list-libraries**(1)](plexdo-list-libraries), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
+[**plexdo-status**(1)](plexdo-status), [**plexdo-missing-find**(1)](plexdo-missing-find),
+[**plexdo-libraries-list**(1)](plexdo-libraries-list), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

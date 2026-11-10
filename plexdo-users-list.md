@@ -1,13 +1,13 @@
-<!-- Generated from man/plexdo-list-users.1.scd by tools/wiki-pages.sh. Edits made on the wiki
+<!-- Generated from man/plexdo-users-list.1.scd by tools/wiki-pages.sh. Edits made on the wiki
      are overwritten: change the source in the repository. -->
 
 # NAME
 
-plexdo-list-users - list the users the server is shared with
+plexdo-users-list - list the users the server is shared with
 
 # SYNOPSIS
 
-**plexdo list-users** \[*GLOBAL OPTIONS*\]
+**plexdo users-list** \[*GLOBAL OPTIONS*\]
 
 # DESCRIPTION
 
@@ -86,8 +86,15 @@ One record per user:
 
 > The user's display name, which *USER* arguments also accept.
 
-For their usernames and email addresses as well, see **plexdo status
---section users**.
+**username**
+
+> The plex.tv username, empty for a managed account, which has none.
+
+**email**
+
+> The account's email address, empty likewise.
+
+**plexdo status --section users** shows the same records.
 
 # EXIT STATUS
 
@@ -98,7 +105,7 @@ plex.tv cannot be reached. See [**plexdo-conventions**(7)](plexdo-conventions).
 
 List the users:
 
-    $ plexdo list-users
+    $ plexdo users-list
     +----+---------+-------+
     | id | type    | title |
     +----+---------+-------+
@@ -109,14 +116,14 @@ List the users:
 
 The IDs and titles work interchangeably wherever a user is named:
 
-    plexdo list-playlists 7
-    plexdo list-playlists Alice
+    plexdo playlists-list 7
+    plexdo playlists-list Alice
 
 List only the managed accounts:
 
-    plexdo list-users --json | jq -r '.[] | select(.type == "managed") | .title'
+    plexdo users-list --json | jq -r '.[] | select(.type == "managed") | .title'
 
 # SEE ALSO
 
-[**plexdo-status**(1)](plexdo-status), [**plexdo-list-playlists**(1)](plexdo-list-playlists),
-[**plexdo-copy-watched**(1)](plexdo-copy-watched), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
+[**plexdo-status**(1)](plexdo-status), [**plexdo-playlists-list**(1)](plexdo-playlists-list),
+[**plexdo-show-watched-cp**(1)](plexdo-show-watched-cp), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

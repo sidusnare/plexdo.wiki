@@ -1,23 +1,19 @@
-<!-- Generated from man/plexdo-list-titles.1.scd by tools/wiki-pages.sh. Edits made on the wiki
+<!-- Generated from man/plexdo-library-list.1.scd by tools/wiki-pages.sh. Edits made on the wiki
      are overwritten: change the source in the repository. -->
 
 # NAME
 
-plexdo-list-titles, plexdo-list-library - list the titles in a library
+plexdo-library-list - list the titles in a library
 
 # SYNOPSIS
 
-**plexdo list-titles** *LIBRARY* \[**--album** *ALBUM*\] \[*GLOBAL
-OPTIONS*\]
-
-**plexdo list-library** *LIBRARY* \[**--album** *ALBUM*\] \[*GLOBAL
+**plexdo library-list** *LIBRARY* \[**--album** *ALBUM*\] \[*GLOBAL
 OPTIONS*\]
 
 # DESCRIPTION
 
 Lists what a library holds: its films, its shows, its artists, or, for a
-photo library, its photos. **list-library** is another name for the same
-command; the two behave identically.
+photo library, its photos.
 
 How much each entry carries depends on the output format. The table is
 kept compact, five columns per title. Every machine-readable format
@@ -27,8 +23,10 @@ Collecting those episodes means walking the whole library a show at a
 time, so a large show library takes noticeably longer in a
 machine-readable format than as a table.
 
-A photo library is read album by album. Its photos are listed rather
-than its albums; **--album** narrows the listing to one album.
+A photo library is read album by album, albums inside other albums
+included. Its photos are listed rather than its albums; **--album**
+narrows the listing to one album and the albums inside it. See **NESTED
+ALBUMS** in [**plexdo-albums-list**(1)](plexdo-albums-list) for how far nesting is followed.
 
 The ratingKey and title of every entry are also written to the shell
 completion cache, whatever the output format, so that completing a
@@ -39,7 +37,7 @@ completion cache, whatever the output format, so that completing a
 *LIBRARY*
 
 > The library to list, by numeric ID or by title, as
-> [**plexdo-list-libraries**(1)](plexdo-list-libraries) shows them. See [**plexdo-conventions**(7)](plexdo-conventions)
+> [**plexdo-libraries-list**(1)](plexdo-libraries-list) shows them. See [**plexdo-conventions**(7)](plexdo-conventions)
 > for how a title is matched.
 
 # OPTIONS
@@ -47,8 +45,9 @@ completion cache, whatever the output format, so that completing a
 **--album** *ALBUM*
 
 > Photo libraries only: list only the photos in the album titled
-> *ALBUM*. The title is matched ignoring case. An album that is not
-> found is an error, and nothing is listed.
+> *ALBUM*, wherever it is nested, and in the albums inside it. The title
+> is matched ignoring case. An album that is not found is an error, and
+> nothing is listed.
 
 # GLOBAL OPTIONS
 
@@ -161,35 +160,35 @@ when **--album** names an album the library does not have. See
 
 List the shows in a library named by its title:
 
-    plexdo list-titles "TV Shows"
+    plexdo library-list "TV Shows"
 
 The same library by its ID, through the other name of the command:
 
-    plexdo list-library 2
+    plexdo library-list 2
 
 List the photos in one album of a photo library; the album name is
 matched ignoring case:
 
-    plexdo list-titles Photos --album "summer 2024"
+    plexdo library-list Photos --album "summer 2024"
 
 Export the full record for every film, then print the path of every
 file:
 
-    plexdo list-titles Movies --json > movies.json
+    plexdo library-list Movies --json > movies.json
     jq -r '.[].files[]' movies.json
 
 Collect every show with its seasons and episodes as YAML. On a fast
 local network, **--throttle 0** removes the pause between shows:
 
-    plexdo list-titles "TV Shows" -f yaml --throttle 0 > shows.yaml
+    plexdo library-list "TV Shows" -f yaml --throttle 0 > shows.yaml
 
 Count the episodes of each show:
 
-    plexdo list-titles "TV Shows" --json |
+    plexdo library-list "TV Shows" --json |
         jq -r '.[] | "\(.title): \([.seasons[] | length] | add)"'
 
 # SEE ALSO
 
-[**plexdo-list-libraries**(1)](plexdo-list-libraries), [**plexdo-list-albums**(1)](plexdo-list-albums),
-[**plexdo-list-show**(1)](plexdo-list-show), [**plexdo-export-titles**(1)](plexdo-export-titles),
+[**plexdo-libraries-list**(1)](plexdo-libraries-list), [**plexdo-albums-list**(1)](plexdo-albums-list),
+[**plexdo-show-list**(1)](plexdo-show-list), [**plexdo-titles-export**(1)](plexdo-titles-export),
 [**plexdo-show-metadata**(1)](plexdo-show-metadata), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

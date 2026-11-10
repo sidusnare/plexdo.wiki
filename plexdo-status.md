@@ -51,7 +51,7 @@ internet access cannot reach.
 **users**
 
 > The users the server is shared with: **id**, **type**, **title**,
-> **username**, and **email**. [**plexdo-list-users**(1)](plexdo-list-users) gives the first
+> **username**, and **email**. [**plexdo-users-list**(1)](plexdo-users-list) gives the first
 > three.
 
 **accounts**
@@ -170,5 +170,5 @@ Warn when anyone is still watching, from a nightly maintenance script:
 
 # SEE ALSO
 
-[**plexdo-wait**(1)](plexdo-wait), [**plexdo-rescan**(1)](plexdo-rescan), [**plexdo-list-users**(1)](plexdo-list-users),
+[**plexdo-wait**(1)](plexdo-wait), [**plexdo-rescan**(1)](plexdo-rescan), [**plexdo-users-list**(1)](plexdo-users-list),
 [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

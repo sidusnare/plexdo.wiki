@@ -1,14 +1,14 @@
-<!-- Generated from man/plexdo-list-show.1.scd by tools/wiki-pages.sh. Edits made on the wiki
+<!-- Generated from man/plexdo-show-list.1.scd by tools/wiki-pages.sh. Edits made on the wiki
      are overwritten: change the source in the repository. -->
 
 # NAME
 
-plexdo-list-show - list the episodes of a show, optionally writing an
+plexdo-show-list - list the episodes of a show, optionally writing an
 M3U
 
 # SYNOPSIS
 
-**plexdo list-show** *ratingKey* \[**--m3u** *PATH* \[**-p**
+**plexdo show-list** *ratingKey* \[**--m3u** *PATH* \[**-p**
 *PREFIX*\]\] \[*GLOBAL OPTIONS*\]
 
 # DESCRIPTION
@@ -24,7 +24,7 @@ files directly.
 
 *ratingKey*
 
-> The show's ratingKey, as [**plexdo-list-titles**(1)](plexdo-list-titles) or
+> The show's ratingKey, as [**plexdo-library-list**(1)](plexdo-library-list) or
 > [**plexdo-search**(1)](plexdo-search) report it. It must be a show: an episode, season,
 > or film is an error.
 
@@ -120,25 +120,25 @@ no such item. See [**plexdo-conventions**(7)](plexdo-conventions).
 
 List the episodes of a show:
 
-    plexdo list-show 4102
+    plexdo show-list 4102
 
 List them and write an M3U of the server's own paths at the same time:
 
-    plexdo list-show 4102 --m3u ~/the-wire.m3u
+    plexdo show-list 4102 --m3u ~/the-wire.m3u
 
 Write an M3U for a Windows machine that reaches the media through a
 share. The server keeps the show under */srv/media/tv*, a library root,
 so an episode at */srv/media/tv/The Wire/S01E01.mkv* is written as
 *\\NAS\tv\The Wire\S01E01.mkv*:
 
-    plexdo list-show 4102 --m3u the-wire.m3u -p '\\NAS\tv'
+    plexdo show-list 4102 --m3u the-wire.m3u -p '\\NAS\tv'
 
 Count a show's episodes, specials excepted:
 
-    plexdo list-show 4102 --json | jq length
+    plexdo show-list 4102 --json | jq length
 
 # SEE ALSO
 
-[**plexdo-list-titles**(1)](plexdo-list-titles), [**plexdo-export-titles**(1)](plexdo-export-titles),
-[**plexdo-find-missing**(1)](plexdo-find-missing), [**plexdo-build-interleaved**(1)](plexdo-build-interleaved),
+[**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-titles-export**(1)](plexdo-titles-export),
+[**plexdo-missing-find**(1)](plexdo-missing-find), [**plexdo-playlist-build**(1)](plexdo-playlist-build),
 [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

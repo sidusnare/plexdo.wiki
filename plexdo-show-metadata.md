@@ -17,15 +17,15 @@ file behind it. The fields depend on what kind of item it is; see
 **OUTPUT**.
 
 For a whole library's worth of fields at once, a machine-readable format
-of [**plexdo-list-titles**(1)](plexdo-list-titles) carries more, but this command is the way
+of [**plexdo-library-list**(1)](plexdo-library-list) carries more, but this command is the way
 to see one item completely.
 
 # ARGUMENTS
 
 *ratingKey*
 
-> The item, by ratingKey, as [**plexdo-list-titles**(1)](plexdo-list-titles),
-> [**plexdo-list-show**(1)](plexdo-list-show), or [**plexdo-search**(1)](plexdo-search) report it.
+> The item, by ratingKey, as [**plexdo-library-list**(1)](plexdo-library-list),
+> [**plexdo-show-list**(1)](plexdo-show-list), or [**plexdo-search**(1)](plexdo-search) report it.
 
 # OPTIONS
 
@@ -152,5 +152,5 @@ Check that an episode's file is where it should be, from the server:
 
 # SEE ALSO
 
-[**plexdo-list-titles**(1)](plexdo-list-titles), [**plexdo-search**(1)](plexdo-search), [**plexdo-read**(1)](plexdo-read),
+[**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-search**(1)](plexdo-search), [**plexdo-read**(1)](plexdo-read),
 [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

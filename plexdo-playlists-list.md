@@ -1,13 +1,13 @@
-<!-- Generated from man/plexdo-list-playlists.1.scd by tools/wiki-pages.sh. Edits made on the wiki
+<!-- Generated from man/plexdo-playlists-list.1.scd by tools/wiki-pages.sh. Edits made on the wiki
      are overwritten: change the source in the repository. -->
 
 # NAME
 
-plexdo-list-playlists - list a user's playlists
+plexdo-playlists-list - list a user's playlists
 
 # SYNOPSIS
 
-**plexdo list-playlists** *USER* \[*GLOBAL OPTIONS*\]
+**plexdo playlists-list** *USER* \[*GLOBAL OPTIONS*\]
 
 # DESCRIPTION
 
@@ -94,7 +94,7 @@ and cannot be acted on. See [**plexdo-conventions**(7)](plexdo-conventions).
 
 List the admin account's playlists:
 
-    $ plexdo list-playlists 0
+    $ plexdo playlists-list 0
     +-----------+-------------+-------+
     | ratingKey | title       | items |
     +-----------+-------------+-------+
@@ -104,15 +104,14 @@ List the admin account's playlists:
 
 List another user's, by title:
 
-    plexdo list-playlists Alice
+    plexdo playlists-list Alice
 
 Find the ratingKey of a playlist by title, for a script:
 
-    plexdo list-playlists 0 --json |
+    plexdo playlists-list 0 --json |
         jq '.[] | select(.title == "Movie Night") | .ratingKey'
 
 # SEE ALSO
 
-[**plexdo-list-playlist**(1)](plexdo-list-playlist), [**plexdo-export-playlist**(1)](plexdo-export-playlist),
-[**plexdo-copy-playlist-to-user**(1)](plexdo-copy-playlist-to-user), [**plexdo-conventions**(7)](plexdo-conventions),
-**plexdo**(1)
+[**plexdo-playlist-list**(1)](plexdo-playlist-list), [**plexdo-playlist-export**(1)](plexdo-playlist-export),
+[**plexdo-playlist-copy**(1)](plexdo-playlist-copy), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
