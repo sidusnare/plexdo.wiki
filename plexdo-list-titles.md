@@ -190,6 +190,6 @@ Count the episodes of each show:
 
 # SEE ALSO
 
-[**plexdo-list-libraries**(1)](plexdo-list-libraries), [**plexdo-list-show**(1)](plexdo-list-show),
-[**plexdo-export-titles**(1)](plexdo-export-titles), [**plexdo-show-metadata**(1)](plexdo-show-metadata),
-[**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
+[**plexdo-list-libraries**(1)](plexdo-list-libraries), [**plexdo-list-albums**(1)](plexdo-list-albums),
+[**plexdo-list-show**(1)](plexdo-list-show), [**plexdo-export-titles**(1)](plexdo-export-titles),
+[**plexdo-show-metadata**(1)](plexdo-show-metadata), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
