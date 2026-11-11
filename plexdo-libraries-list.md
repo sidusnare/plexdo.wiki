@@ -113,6 +113,5 @@ Save the list as CSV:
 
 # SEE ALSO
 
-[**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-albums-list**(1)](plexdo-albums-list),
-[**plexdo-titles-export**(1)](plexdo-titles-export), [**plexdo-rescan**(1)](plexdo-rescan),
-[**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
+[**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-titles-export**(1)](plexdo-titles-export),
+[**plexdo-rescan**(1)](plexdo-rescan), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

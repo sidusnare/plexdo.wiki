@@ -19,13 +19,13 @@ way through.
 
 Played state is kept by Plex for each account, and what is shown is the
 state of the account plexdo is connected as. **PLAYED STATE** in
-[**plexdo-albums-list**(1)](plexdo-albums-list) says what **played**, **in progress**, and
+[**plexdo-library-list**(1)](plexdo-library-list) says what **played**, **in progress**, and
 **unplayed** mean, and how progress is worked out, for an item and for
 an album.
 
 An album inside a photo album is not one of its items. It is left out,
 and the table's summary says how many there are;
-[**plexdo-albums-list**(1)](plexdo-albums-list) lists them, and **album-list** shows any one
+[**plexdo-library-list**(1)](plexdo-library-list) lists them, and **album-list** shows any one
 of them by its own ratingKey.
 
 The album and its contents take two requests in all, whatever its size.
@@ -34,9 +34,9 @@ The album and its contents take two requests in all, whatever its size.
 
 *ratingKey*
 
-> The album's ratingKey, as [**plexdo-albums-list**(1)](plexdo-albums-list) shows it. Anything
-> that is not an album, such as a track, an artist, or a show, is
-> refused.
+> The album's ratingKey, as [**plexdo-library-list**(1)](plexdo-library-list) shows it.
+> Anything that is not an album, such as a track, an artist, or a show,
+> is refused.
 
 # GLOBAL OPTIONS
 
@@ -129,7 +129,7 @@ The **state**, **progress**, and **last played** columns are left out
 for an album of photos alone.
 
 In JSON and YAML, the album is one record, the same record
-[**plexdo-albums-list**(1)](plexdo-albums-list) gives for each album, with its items under
+[**plexdo-library-list**(1)](plexdo-library-list) gives for each album, with its items under
 **contents**: see **OUTPUT** in that page for every field. In CSV and
 CLIXML, each row is one of those item records.
 
@@ -147,7 +147,7 @@ Show an album, with how far through it you are:
 
 Find an album's ratingKey first, then show it:
 
-    plexdo albums-list Music | grep "Kind of Blue"
+    plexdo library-list Music | grep "Kind of Blue"
     plexdo album-list 4127
 
 The tracks part way through, and where each stands:
@@ -162,5 +162,5 @@ Every track as a CSV row:
 
 # SEE ALSO
 
-[**plexdo-albums-list**(1)](plexdo-albums-list), [**plexdo-show-metadata**(1)](plexdo-show-metadata),
+[**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-metadata**(1)](plexdo-metadata),
 [**plexdo-show-watched-cp**(1)](plexdo-show-watched-cp), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

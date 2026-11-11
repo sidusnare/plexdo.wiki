@@ -140,5 +140,5 @@ Count a show's episodes, specials excepted:
 # SEE ALSO
 
 [**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-titles-export**(1)](plexdo-titles-export),
-[**plexdo-missing-find**(1)](plexdo-missing-find), [**plexdo-playlist-build**(1)](plexdo-playlist-build),
+[**plexdo-find-missing**(1)](plexdo-find-missing), [**plexdo-playlist-build**(1)](plexdo-playlist-build),
 [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

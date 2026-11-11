@@ -1,17 +1,17 @@
-<!-- Generated from man/plexdo-missing-find.1.scd by tools/wiki-pages.sh. Edits made on the wiki
+<!-- Generated from man/plexdo-find-missing.1.scd by tools/wiki-pages.sh. Edits made on the wiki
      are overwritten: change the source in the repository. -->
 
 # NAME
 
-plexdo-missing-find - report gaps in the episode numbering of a show's
+plexdo-find-missing - report gaps in the episode numbering of a show's
 seasons
 
 # SYNOPSIS
 
-**plexdo missing-find** *SHOW* \[**-l** *LIBRARY*\] \[**-s** *SEASONS*\]
+**plexdo find-missing** *SHOW* \[**-l** *LIBRARY*\] \[**-s** *SEASONS*\]
 \[**--include-specials**\] \[*GLOBAL OPTIONS*\]
 
-**plexdo missing-find** **-A** \[**-l** *LIBRARY*\]
+**plexdo find-missing** **-A** \[**-l** *LIBRARY*\]
 \[**--include-specials**\] \[*GLOBAL OPTIONS*\]
 
 # DESCRIPTION
@@ -168,7 +168,7 @@ season number cannot be read. See [**plexdo-conventions**(7)](plexdo-conventions
 
 Check one show by title:
 
-    $ plexdo missing-find "The Wire"
+    $ plexdo find-missing "The Wire"
     +----------+-----------+--------+---------+--------------+------+---------+
     | show     | ratingKey | season | missing | missingCount | have | highest |
     +----------+-----------+--------+---------+--------------+------+---------+
@@ -177,24 +177,24 @@ Check one show by title:
 
 Check only seasons 1 and 3 of a show named by ratingKey:
 
-    plexdo missing-find 4102 -s 1,3
+    plexdo find-missing 4102 -s 1,3
 
 Check the specials alone; naming season 0 includes them:
 
-    plexdo missing-find 4102 -s 0
+    plexdo find-missing 4102 -s 0
 
 A title found in two libraries is ambiguous; narrow it to one:
 
-    plexdo missing-find "Doctor Who" -l "TV Shows"
+    plexdo find-missing "Doctor Who" -l "TV Shows"
 
 Sweep every show in every show library, including their specials, and
 save the result for a script:
 
-    plexdo missing-find -A --include-specials --json > gaps.json
+    plexdo find-missing -A --include-specials --json > gaps.json
 
 Sweep one library without pacing on a fast local network:
 
-    plexdo missing-find -A -l 2 --throttle 0
+    plexdo find-missing -A -l 2 --throttle 0
 
 # SEE ALSO
 

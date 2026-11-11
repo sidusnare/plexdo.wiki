@@ -148,9 +148,9 @@ episodes are not searched at all:
 Find a film's ratingKey for another command:
 
     key=$(plexdo search 0 "Heat" --media-type movie --json | jq '.[0].ratingKey')
-    plexdo show-metadata "$key"
+    plexdo metadata "$key"
 
 # SEE ALSO
 
-[**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-show-metadata**(1)](plexdo-show-metadata),
+[**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-metadata**(1)](plexdo-metadata),
 [**plexdo-users-list**(1)](plexdo-users-list), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

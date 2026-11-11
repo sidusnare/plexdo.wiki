@@ -1,13 +1,13 @@
-<!-- Generated from man/plexdo-show-metadata.1.scd by tools/wiki-pages.sh. Edits made on the wiki
+<!-- Generated from man/plexdo-metadata.1.scd by tools/wiki-pages.sh. Edits made on the wiki
      are overwritten: change the source in the repository. -->
 
 # NAME
 
-plexdo-show-metadata - show the metadata and file paths of one item
+plexdo-metadata - show the metadata and file paths of one item
 
 # SYNOPSIS
 
-**plexdo show-metadata** *ratingKey* \[*GLOBAL OPTIONS*\]
+**plexdo metadata** *ratingKey* \[*GLOBAL OPTIONS*\]
 
 # DESCRIPTION
 
@@ -122,7 +122,7 @@ See [**plexdo-conventions**(7)](plexdo-conventions).
 
 Show a film's details:
 
-    $ plexdo show-metadata 881
+    $ plexdo metadata 881
     +---------------+-----------------------------------------------+
     | ratingKey     | 881                                           |
     | type          | movie                                         |
@@ -144,11 +144,11 @@ Show a film's details:
 
 Print just the file paths, one per line:
 
-    plexdo show-metadata 881 --json | jq -r '.files[]'
+    plexdo metadata 881 --json | jq -r '.files[]'
 
 Check that an episode's file is where it should be, from the server:
 
-    ls -l "$(plexdo show-metadata 4180 --json | jq -r '.files[0]')"
+    ls -l "$(plexdo metadata 4180 --json | jq -r '.files[0]')"
 
 # SEE ALSO
 

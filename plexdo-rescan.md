@@ -181,5 +181,5 @@ Scan a library from a script once a download finishes, quietly:
 
 # SEE ALSO
 
-[**plexdo-status**(1)](plexdo-status), [**plexdo-missing-find**(1)](plexdo-missing-find),
+[**plexdo-status**(1)](plexdo-status), [**plexdo-find-missing**(1)](plexdo-find-missing),
 [**plexdo-libraries-list**(1)](plexdo-libraries-list), [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

@@ -22,7 +22,7 @@ media would otherwise be written to the screen.
 
 When an item has several versions or a version is split across several
 files, only the first file of the first version is streamed, with a
-warning. [**plexdo-show-metadata**(1)](plexdo-show-metadata) lists them all.
+warning. [**plexdo-metadata**(1)](plexdo-metadata) lists them all.
 
 # ARGUMENTS
 
@@ -120,5 +120,5 @@ Check what would be streamed, without streaming it:
 
 # SEE ALSO
 
-[**plexdo-show-metadata**(1)](plexdo-show-metadata), [**plexdo-show-list**(1)](plexdo-show-list), **mpv**(1),
+[**plexdo-metadata**(1)](plexdo-metadata), [**plexdo-show-list**(1)](plexdo-show-list), **mpv**(1),
 [**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)

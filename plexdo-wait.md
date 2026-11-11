@@ -345,5 +345,5 @@ at a time:
 
 # SEE ALSO
 
-[**plexdo-status**(1)](plexdo-status), [**plexdo-show-metadata**(1)](plexdo-show-metadata),
-[**plexdo-conventions**(7)](plexdo-conventions), **plexdo**(1)
+[**plexdo-status**(1)](plexdo-status), [**plexdo-metadata**(1)](plexdo-metadata), [**plexdo-conventions**(7)](plexdo-conventions),
+**plexdo**(1)

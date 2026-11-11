@@ -144,9 +144,9 @@ a playlist is an error.
 An argument shown as *ratingKey* is the numeric key Plex gives every
 show, season, episode, film, track, and photo.
 [**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-show-list**(1)](plexdo-show-list),
-[**plexdo-search**(1)](plexdo-search), and [**plexdo-show-metadata**(1)](plexdo-show-metadata) all report them.
-Items are named by ratingKey only; titles are not accepted, since many
-items share one.
+[**plexdo-search**(1)](plexdo-search), and [**plexdo-metadata**(1)](plexdo-metadata) all report them. Items
+are named by ratingKey only; titles are not accepted, since many items
+share one.
 
 ## Sessions
 
@@ -450,15 +450,15 @@ The system keyring
 **plexdo**(1), and a page per command.
 
 Libraries and titles: [**plexdo-album-list**(1)](plexdo-album-list),
-[**plexdo-albums-list**(1)](plexdo-albums-list), [**plexdo-libraries-list**(1)](plexdo-libraries-list),
-[**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-missing-find**(1)](plexdo-missing-find),
+[**plexdo-find-missing**(1)](plexdo-find-missing), [**plexdo-libraries-list**(1)](plexdo-libraries-list),
+[**plexdo-library-list**(1)](plexdo-library-list), [**plexdo-metadata**(1)](plexdo-metadata),
 [**plexdo-search**(1)](plexdo-search), [**plexdo-show-list**(1)](plexdo-show-list),
-[**plexdo-show-metadata**(1)](plexdo-show-metadata), [**plexdo-titles-export**(1)](plexdo-titles-export).
+[**plexdo-titles-export**(1)](plexdo-titles-export).
 
-Playlists: [**plexdo-merge-build**(1)](plexdo-merge-build), [**plexdo-playlist-build**(1)](plexdo-playlist-build),
-[**plexdo-playlist-clean**(1)](plexdo-playlist-clean), [**plexdo-playlist-copy**(1)](plexdo-playlist-copy),
-[**plexdo-playlist-export**(1)](plexdo-playlist-export), [**plexdo-playlist-list**(1)](plexdo-playlist-list),
-[**plexdo-playlist-remove**(1)](plexdo-playlist-remove), [**plexdo-playlists-list**(1)](plexdo-playlists-list).
+Playlists: [**plexdo-playlist-build**(1)](plexdo-playlist-build), [**plexdo-playlist-clean**(1)](plexdo-playlist-clean),
+[**plexdo-playlist-copy**(1)](plexdo-playlist-copy), [**plexdo-playlist-export**(1)](plexdo-playlist-export),
+[**plexdo-playlist-list**(1)](plexdo-playlist-list), [**plexdo-playlist-remove**(1)](plexdo-playlist-remove),
+[**plexdo-playlists-list**(1)](plexdo-playlists-list).
 
 Playback and watched state: [**plexdo-player-remote-play**(1)](plexdo-player-remote-play),
 [**plexdo-read**(1)](plexdo-read), [**plexdo-show-watched-cp**(1)](plexdo-show-watched-cp), [**plexdo-wait**(1)](plexdo-wait).
